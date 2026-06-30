@@ -1,0 +1,97 @@
+.editor-page {
+  background: #0f172a;
+  color: #ffffff;
+  min-height: 100vh;
+  padding-bottom: 36rpx;
+}
+
+.stage {
+  align-items: center;
+  background: #020617;
+  border-radius: 8rpx;
+  display: flex;
+  height: 660rpx;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.preview {
+  height: 100%;
+  width: 100%;
+}
+
+.mask-frame {
+  border: 4rpx solid rgba(255, 255, 255, 0.86);
+  border-radius: 50%;
+  box-shadow: 0 0 0 999rpx rgba(15, 23, 42, 0.38);
+  height: 420rpx;
+  left: 50%;
+  margin-left: -210rpx;
+  margin-top: -210rpx;
+  pointer-events: none;
+  position: absolute;
+  top: 50%;
+  width: 420rpx;
+}
+
+.hint-panel {
+  background: #ffffff;
+  border-radius: 8rpx;
+  color: #172033;
+  margin-top: 22rpx;
+  padding: 24rpx;
+}
+
+.hint-title {
+  color: #0f172a;
+  font-size: 32rpx;
+  font-weight: 800;
+}
+
+.hint-text {
+  color: #4b5563;
+  font-size: 24rpx;
+  line-height: 1.5;
+  margin-top: 10rpx;
+}
+
+.tool-panel {
+  display: grid;
+  gap: 14rpx;
+  grid-template-columns: repeat(2, 1fr);
+  margin-top: 22rpx;
+}
+
+.tool-panel button {
+  background: #1e293b;
+  border: 1rpx solid #334155;
+  color: #ffffff;
+  font-size: 26rpx;
+  min-height: 84rpx;
+}
+
+.tool-panel .tool-primary {
+  background: #2563eb;
+  border-color: #2563eb;
+}
+
+.actions {
+  display: grid;
+  gap: 16rpx;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 26rpx;
+}
+
+.cancel {
+  background: #e5e7eb;
+  border: 1rpx solid #cbd5e1;
+  color: #172033;
+}
+
+.confirm {
+  background: #2563eb;
+  border: 1rpx solid #2563eb;
+  color: #ffffff;
+  font-weight: 700;
+}

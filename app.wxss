@@ -1,0 +1,213 @@
+page {
+  background: #f7f8fb;
+  color: #172033;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 28rpx;
+}
+
+button {
+  border-radius: 8rpx;
+  box-sizing: border-box;
+  font-weight: 700;
+  min-height: 72rpx;
+  overflow: visible;
+}
+
+button::after {
+  border: 0;
+}
+
+.page {
+  min-height: 100vh;
+  padding: 28rpx 24rpx 36rpx;
+  box-sizing: border-box;
+}
+
+.muted {
+  color: #6b7280;
+}
+
+.empty {
+  padding: 80rpx 32rpx;
+  text-align: center;
+  color: #6b7280;
+}
+
+.btn-primary,
+.save-btn,
+.use-btn,
+.confirm,
+.primary {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.btn-secondary,
+.edit-btn,
+.cancel {
+  background: #eef2f7;
+  color: #172033;
+}
+
+.btn-tonal,
+.settings-btn,
+.icon-btn {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+
+.btn-danger,
+.danger,
+.delete-btn {
+  background: #fff1f2;
+  border: 1rpx solid #dc2626;
+  color: #dc2626;
+}
+
+button[disabled] {
+  background: #e5e7eb !important;
+  color: #9ca3af !important;
+}
+
+.theme-minimal {
+  background: #f9fafb;
+}
+
+.theme-minimal .hero-panel,
+.theme-minimal .settings-hero,
+.theme-minimal.editor-page {
+  background: #111827;
+}
+
+.theme-minimal .add-btn,
+.theme-minimal .tool-primary,
+.theme-minimal .btn-primary,
+.theme-minimal .confirm {
+  background: #111827;
+}
+
+.theme-minimal .tab.active,
+.theme-minimal .save-btn,
+.theme-minimal .use-btn,
+.theme-minimal .ai-head button,
+.theme-minimal .ai-generate-btn,
+.theme-minimal .ghost-btn {
+  background: #111827;
+}
+
+.theme-minimal .edit-btn,
+.theme-minimal .chart-bar.freq,
+.theme-minimal .bar-fill {
+  background: #6b7280;
+}
+
+.theme-minimal .badge {
+  background: #f3f4f6;
+  color: #111827;
+}
+
+.theme-anime {
+  background: #fff1f8;
+}
+
+.theme-anime .hero-panel,
+.theme-anime .settings-hero {
+  background: linear-gradient(135deg, #7c3aed, #f472b6 56%, #60a5fa);
+}
+
+.theme-anime.editor-page {
+  background: #4c1d95;
+}
+
+.theme-anime .summary,
+.theme-anime .chart-panel,
+.theme-anime .item-card,
+.theme-anime .photo-panel,
+.theme-anime .form-section,
+.theme-anime .panel,
+.theme-anime .metric,
+.theme-anime .hint-panel {
+  border-color: #fbcfe8;
+}
+
+.theme-anime .add-btn,
+.theme-anime .edit-btn,
+.theme-anime .chart-bar.freq,
+.theme-anime .bar-fill,
+.theme-anime .ghost-btn {
+  background: #f472b6;
+  color: #ffffff;
+}
+
+.theme-anime .tab.active,
+.theme-anime .save-btn,
+.theme-anime .use-btn,
+.theme-anime .ai-head button,
+.theme-anime .ai-generate-btn,
+.theme-anime .btn-primary,
+.theme-anime .confirm {
+  background: #7c3aed;
+}
+
+.theme-anime .tool-primary,
+.theme-anime .chart-bar.days {
+  background: #60a5fa;
+}
+
+.theme-anime .badge {
+  background: #fce7f3;
+  color: #be185d;
+}
+
+.theme-warm {
+  background: #fff7ed;
+}
+
+.theme-warm .hero-panel,
+.theme-warm .settings-hero {
+  background: #7c2d12;
+}
+
+.theme-warm.editor-page {
+  background: #431407;
+}
+
+.theme-warm .summary,
+.theme-warm .chart-panel,
+.theme-warm .item-card,
+.theme-warm .photo-panel,
+.theme-warm .form-section,
+.theme-warm .panel,
+.theme-warm .metric,
+.theme-warm .hint-panel {
+  border-color: #fed7aa;
+}
+
+.theme-warm .add-btn,
+.theme-warm .edit-btn,
+.theme-warm .chart-bar.freq,
+.theme-warm .bar-fill,
+.theme-warm .ghost-btn {
+  background: #fb923c;
+  color: #ffffff;
+}
+
+.theme-warm .tab.active,
+.theme-warm .save-btn,
+.theme-warm .use-btn,
+.theme-warm .ai-head button,
+.theme-warm .ai-generate-btn,
+.theme-warm .btn-primary,
+.theme-warm .confirm {
+  background: #9a3412;
+}
+
+.theme-warm .tool-primary,
+.theme-warm .chart-bar.days {
+  background: #ea580c;
+}
+
+.theme-warm .badge {
+  background: #ffedd5;
+  color: #c2410c;
+}

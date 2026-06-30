@@ -1,0 +1,112 @@
+<view class="page dashboard {{themeClass}}">
+  <view class="app-header">
+    <view class="app-name">物质账本</view>
+    <view class="top-actions">
+      <button class="settings-btn" bindtap="goSettings">设置</button>
+      <button class="add-btn" bindtap="goAdd">新增</button>
+    </view>
+  </view>
+
+  <view class="topbar hero-panel">
+    <view class="hero-copy">
+      <view class="title">看清每件贵重物品值不值得</view>
+      <view class="subtitle">用使用、回本、满意度、残值和幸福加分，算出物有所值指数。</view>
+    </view>
+  </view>
+
+  <view class="summary">
+    <view class="summary-cell">
+      <text class="summary-value">{{summary.totalValue}}</text>
+      <text class="summary-label">总投入</text>
+    </view>
+    <view class="summary-cell">
+      <text class="summary-value">{{summary.avgValueScore}}</text>
+      <text class="summary-label">平均价值分</text>
+    </view>
+    <view class="summary-cell">
+      <text class="summary-value">{{summary.avgUsageRate}}</text>
+      <text class="summary-label">平均使用率</text>
+    </view>
+    <view class="summary-cell">
+      <text class="summary-value">{{summary.avgPaybackRate}}</text>
+      <text class="summary-label">平均回本率</text>
+    </view>
+  </view>
+
+  <scroll-view class="category-tabs" scroll-x>
+    <view class="tab {{activeCategory === '全部' ? 'active' : ''}}" data-name="全部" bindtap="switchCategory">全部</view>
+    <block wx:for="{{categoryNames}}" wx:key="*this">
+      <view class="tab {{activeCategory === item ? 'active' : ''}}" data-name="{{item}}" bindtap="switchCategory">{{item}}</view>
+    </block>
+  </scroll-view>
+
+  <view wx:if="{{items.length === 0}}" class="empty">
+    <view class="empty-title">还没有贵重物品</view>
+    <view>先添加一件，之后每次使用点一下记录。</view>
+    <button class="primary" bindtap="goAdd">添加物品</button>
+  </view>
+
+  <view wx:else>
+    <view class="chart-panel section-panel">
+      <view class="chart-head">
+        <view>
+          <view class="chart-title">单品回本率</view>
+          <view class="chart-sub">每件物品单独一张图：横轴是持有时间，纵轴是成本金额，橙色代表已回收价值。</view>
+        </view>
+      </view>
+
+      <view class="payback-card-list">
+        <block wx:for="{{chartItems}}" wx:key="id">
+          <view class="payback-card" data-id="{{item.id}}" bindtap="goDetail">
+            <view class="payback-card-head">
+              <view class="chart-name">{{item.name}}</view>
+              <view class="payback-rate">{{item.paybackRateText}}</view>
+            </view>
+            <view class="mini-chart">
+              <view class="mini-axis-label y-label">金额</view>
+              <view class="mini-axis-label x-label">{{item.ownedDays}}天</view>
+              <view class="mini-cost-line" style="bottom: {{item.costProgress}}%;"></view>
+              <view class="mini-time-fill" style="width: {{item.timeProgress}}%;"></view>
+              <view class="mini-recovered-bar" style="height: {{item.recoveredProgress}}%;"></view>
+              <view class="mini-point" style="left: {{item.timeProgress}}%; bottom: {{item.recoveredProgress}}%;"></view>
+            </view>
+            <view class="payback-meta">
+              <text>已回收 {{item.recoveredText}}</text>
+              <text>成本 {{item.costText}}</text>
+              <text>剩余 {{item.remainingText}}</text>
+            </view>
+          </view>
+        </block>
+      </view>
+    </view>
+
+    <view class="item-list">
+      <block wx:for="{{items}}" wx:key="id">
+        <view class="item-card" data-id="{{item.id}}" bindtap="goDetail">
+          <image wx:if="{{item.photoPath}}" class="item-image" mode="aspectFill" src="{{item.photoPath}}"></image>
+          <view wx:else class="item-image item-image-empty">{{item.category}}</view>
+          <view class="item-main">
+            <view class="item-head">
+              <view class="item-name">{{item.name}}</view>
+              <view class="badge">{{item.metrics.valueLevel}}</view>
+            </view>
+            <view class="item-sub">
+              {{item.brand ? item.brand + ' · ' : ''}}{{item.subCategory}} · 已用 {{item.metrics.uses}} 次 · 持有 {{item.metrics.ownedDays}} 天
+            </view>
+            <view class="score-line">
+              <text>价值分 {{item.valueScoreText}}</text>
+              <view class="score-track">
+                <view class="score-fill" style="width: {{item.valueScoreWidth}}%;"></view>
+              </view>
+            </view>
+            <view class="item-metrics">
+              <text>使用率 {{item.usageRateText}}</text>
+              <text>回本 {{item.paybackRateText}}</text>
+              <text>净每次 {{item.netCostPerUseText}}</text>
+            </view>
+          </view>
+        </view>
+      </block>
+    </view>
+  </view>
+</view>

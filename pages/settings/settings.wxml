@@ -1,0 +1,26 @@
+<view class="page settings-page {{themeClass}}">
+  <view class="settings-hero">
+    <view class="settings-title">设置</view>
+    <view class="settings-subtitle">选择你喜欢的界面风格</view>
+  </view>
+
+  <view class="settings-section">
+    <view class="section-title">界面</view>
+    <view class="section-subtitle">预置几款不同配色和画面风格，选择后会应用到首页、详情、表单和图片编辑页。</view>
+
+    <block wx:for="{{themes}}" wx:key="id">
+      <view class="theme-card {{item.active ? 'active' : ''}}" data-id="{{item.id}}" bindtap="chooseTheme">
+        <view class="theme-info">
+          <view class="theme-name">{{item.name}}</view>
+          <view class="theme-summary">{{item.summary}}</view>
+        </view>
+        <view class="swatches">
+          <block wx:for="{{item.preview}}" wx:for-item="color" wx:key="*this">
+            <view class="swatch" style="background: {{color}};"></view>
+          </block>
+        </view>
+        <view class="check">{{item.active ? '已选' : '选择'}}</view>
+      </view>
+    </block>
+  </view>
+</view>

@@ -1,0 +1,167 @@
+<view class="page form-page {{themeClass}}">
+  <view class="photo-box" bindtap="openPhotoPanel">
+    <image wx:if="{{form.photoPath}}" class="photo" src="{{form.photoPath}}" mode="aspectFill"></image>
+    <view wx:else class="photo-empty">
+      <view class="photo-plus">+</view>
+      <view class="photo-empty-title">添加照片</view>
+      <view class="photo-empty-sub">可选，点这里拍照或选相册</view>
+    </view>
+    <view wx:if="{{form.photoPath}}" class="photo-status">
+      <text>{{form.photoEdited ? '已编辑封面' : '未编辑封面'}}</text>
+      <text>图片工作台</text>
+    </view>
+  </view>
+
+  <view class="photo-panel focus-panel" wx:if="{{showPhotoPanel}}">
+    <view class="panel-head">
+      <view>
+        <view class="panel-title">图片工作台</view>
+        <view class="panel-sub">拍照、裁剪、预览和补充图片建议 · {{photoAbilityText}}</view>
+      </view>
+      <button class="icon-btn" bindtap="closePhotoPanel">×</button>
+    </view>
+
+    <view class="tool-grid">
+      <button class="tool-primary" bindtap="choosePhoto">拍摄/相册</button>
+      <button bindtap="editPhoto" disabled="{{!form.photoPath}}">编辑确认</button>
+      <button bindtap="previewPhoto" disabled="{{!form.photoPath}}">预览</button>
+      <button class="danger" bindtap="removePhoto" disabled="{{!form.photoPath}}">移除</button>
+    </view>
+
+    <view class="ai-box">
+      <view class="ai-head">
+        <text>图片建议</text>
+        <button class="ai-generate-btn" bindtap="generateAiPhotoSuggestion" disabled="{{!form.photoPath}}">生成</button>
+      </view>
+      <view class="ai-note" wx:if="{{form.aiPhotoNote}}">{{form.aiPhotoNote}}</view>
+      <view class="ai-empty" wx:else>可以先保存一张清晰封面，后面再补铭牌、票据、保修卡。</view>
+      <button wx:if="{{form.aiPhotoNote}}" class="ghost-btn" bindtap="applyPhotoNoteToMemo">加入备注</button>
+    </view>
+  </view>
+
+  <view class="form-section">
+    <view class="section-title">快速记录</view>
+    <label class="field">
+      <text>物品名称</text>
+      <input value="{{form.name}}" data-key="name" bindinput="onInput" placeholder="如 MacBook Pro、按摩椅" />
+    </label>
+
+    <label class="field">
+      <text>购买金额</text>
+      <input type="digit" value="{{form.price}}" data-key="price" bindinput="onInput" placeholder="花了多少钱" />
+    </label>
+
+    <view class="field">
+      <text>分类</text>
+      <picker range="{{categoryNames}}" value="{{categoryIndex}}" bindchange="onCategoryChange">
+        <view class="picker-value">{{form.category}}</view>
+      </picker>
+    </view>
+
+    <label wx:if="{{isCustomCategory}}" class="field sub-field">
+      <text>自定义分类</text>
+      <input value="{{form.customCategory}}" data-key="customCategory" bindinput="onInput" placeholder="输入你的分类名称" />
+    </label>
+
+    <label class="field">
+      <text>现在觉得值吗 1-5</text>
+      <input type="digit" value="{{form.currentSatisfaction}}" data-key="currentSatisfaction" bindinput="onInput" placeholder="可选，1 后悔，5 很值" />
+    </label>
+
+    <view class="field">
+      <text>购买时间</text>
+      <picker mode="date" value="{{form.purchaseDate}}" bindchange="onDateChange">
+        <view class="picker-value">{{form.purchaseDate || '选择日期'}}</view>
+      </picker>
+    </view>
+  </view>
+
+  <button class="advanced-toggle" bindtap="toggleAdvanced">{{showAdvanced ? '收起高级选项' : '展开高级选项'}}</button>
+
+  <view class="form-section" wx:if="{{showAdvanced}}">
+    <view class="section-title">高级选项</view>
+    <label class="field">
+      <text>品牌</text>
+      <input value="{{form.brand}}" data-key="brand" bindinput="onInput" placeholder="可选" />
+    </label>
+
+    <view class="field">
+      <text>二级分类</text>
+      <picker range="{{subCategoryNames}}" value="{{subCategoryIndex}}" bindchange="onSubCategoryChange">
+        <view class="picker-value">{{form.subCategory}}</view>
+      </picker>
+    </view>
+
+    <label wx:if="{{isCustomSubCategory}}" class="field sub-field">
+      <text>自定义二级分类</text>
+      <input value="{{form.customSubCategory}}" data-key="customSubCategory" bindinput="onInput" placeholder="输入更细的分类名称" />
+    </label>
+
+    <label class="field">
+      <text>已使用次数</text>
+      <input type="number" value="{{form.useCount}}" data-key="useCount" bindinput="onInput" placeholder="默认 0" />
+    </label>
+
+    <label class="field">
+      <text>二手可卖价格</text>
+      <input type="digit" value="{{form.resalePrice}}" data-key="resalePrice" bindinput="onInput" placeholder="可选" />
+    </label>
+
+    <label class="field">
+      <text>每周目标次数</text>
+      <input type="digit" value="{{form.weeklyTarget}}" data-key="weeklyTarget" bindinput="onInput" placeholder="不填默认每周 1 次" />
+    </label>
+
+    <label class="field">
+      <text>单次等效价值</text>
+      <input type="digit" value="{{form.valuePerUse}}" data-key="valuePerUse" bindinput="onInput" placeholder="不填会自动估算" />
+    </label>
+
+    <label class="field">
+      <text>预计寿命天数</text>
+      <input type="number" value="{{form.expectedLifeDays}}" data-key="expectedLifeDays" bindinput="onInput" placeholder="默认约 3 年" />
+    </label>
+  </view>
+
+  <view class="form-section" wx:if="{{showAdvanced}}">
+    <view class="section-title">幸福加分项</view>
+    <view class="simple-hint">这些都可以不填。只在你很确定时补充，用来让分数更贴近真实感受。</view>
+
+    <label class="field">
+      <text>体验感 1-5</text>
+      <input type="digit" value="{{form.experienceScore}}" data-key="experienceScore" bindinput="onInput" placeholder="拍照、旅行、运动、学习等体验" />
+    </label>
+
+    <label class="field">
+      <text>体验次数</text>
+      <input type="number" value="{{form.experienceCount}}" data-key="experienceCount" bindinput="onInput" placeholder="有几次明确体验" />
+    </label>
+
+    <label class="field">
+      <text>陪伴/分享感 1-5</text>
+      <input type="digit" value="{{form.relationScore}}" data-key="relationScore" bindinput="onInput" placeholder="和家人朋友一起用是否开心" />
+    </label>
+
+    <label class="field">
+      <text>共同使用次数</text>
+      <input type="number" value="{{form.sharedUseCount}}" data-key="sharedUseCount" bindinput="onInput" placeholder="和别人一起用过几次" />
+    </label>
+
+    <label class="field">
+      <text>每周省下几小时</text>
+      <input type="digit" value="{{form.timeSavedHoursPerWeek}}" data-key="timeSavedHoursPerWeek" bindinput="onInput" placeholder="如扫地机器人省 1 小时" />
+    </label>
+
+    <label class="field">
+      <text>每小时值多少钱</text>
+      <input type="digit" value="{{form.hourlyValue}}" data-key="hourlyValue" bindinput="onInput" placeholder="不确定可不填" />
+    </label>
+
+    <label class="field textarea-field">
+      <text>备注</text>
+      <textarea value="{{form.note}}" data-key="note" bindinput="onInput" placeholder="保修、购买渠道、为什么买、后续想怎么用" maxlength="300"></textarea>
+    </label>
+  </view>
+
+  <button class="save-btn" bindtap="save">保存</button>
+</view>

@@ -1,0 +1,129 @@
+<view class="page detail-page {{themeClass}}" wx:if="{{item}}">
+  <view class="hero-wrap" bindtap="openPhotoPanel">
+    <image class="hero" wx:if="{{item.photoPath}}" src="{{item.photoPath}}" mode="aspectFill"></image>
+    <view class="hero placeholder" wx:else>{{item.category}}</view>
+    <view class="hero-status">
+      <text>{{item.photoPath ? (item.photoEdited ? '已编辑封面' : '未编辑封面') : '未添加图片'}}</text>
+      <text>图片工作台</text>
+    </view>
+  </view>
+
+  <view class="photo-panel focus-panel" wx:if="{{showPhotoPanel}}">
+    <view class="panel-head">
+      <view>
+        <view class="panel-title">图片工作台</view>
+        <view class="panel-sub">用于封面、凭证、后续 AI 识别 · {{photoAbilityText}}</view>
+      </view>
+      <button class="icon-btn" bindtap="closePhotoPanel">×</button>
+    </view>
+    <view class="tool-grid">
+      <button class="tool-primary" bindtap="choosePhoto">拍摄/相册</button>
+      <button bindtap="editPhoto" disabled="{{!item.photoPath}}">编辑确认</button>
+      <button bindtap="previewPhoto" disabled="{{!item.photoPath}}">预览</button>
+      <button class="danger" bindtap="removePhoto" disabled="{{!item.photoPath}}">移除</button>
+    </view>
+    <view class="ai-box">
+      <view class="ai-head">
+        <text>图片建议</text>
+        <button class="ai-generate-btn" bindtap="generateAiPhotoSuggestion" disabled="{{!item.photoPath}}">生成</button>
+      </view>
+      <view class="ai-note" wx:if="{{item.aiPhotoNote}}">{{item.aiPhotoNote}}</view>
+      <view class="ai-empty" wx:else>可以补充铭牌、票据、保修卡图片。</view>
+    </view>
+  </view>
+
+  <view class="title-row">
+    <view>
+      <view class="name">{{item.name}}</view>
+      <view class="meta">{{item.brand ? item.brand + ' · ' : ''}}{{item.category}} / {{item.subCategory}} · {{item.purchaseDate}}</view>
+    </view>
+    <view class="price">{{priceText}}</view>
+  </view>
+
+  <view class="value-card">
+    <view class="value-score">
+      <text class="score-number">{{valueScoreText}}</text>
+      <text class="score-unit">/100</text>
+    </view>
+    <view class="value-main">
+      <view class="value-title">物有所值指数 · {{metrics.valueLevel}}</view>
+      <view class="value-bar">
+        <view class="value-fill" style="width: {{valueScoreWidth}}%;"></view>
+      </view>
+      <view class="value-formula">自动综合使用、回本、满意度、残值和幸福加分</view>
+    </view>
+  </view>
+
+  <view class="metric-grid">
+    <view class="metric">
+      <text class="metric-value">{{usageRateText}}</text>
+      <text class="metric-label">使用率</text>
+    </view>
+    <view class="metric">
+      <text class="metric-value">{{paybackRateText}}</text>
+      <text class="metric-label">综合回本率</text>
+    </view>
+    <view class="metric">
+      <text class="metric-value">{{satisfactionText}}</text>
+      <text class="metric-label">满意度</text>
+    </view>
+    <view class="metric">
+      <text class="metric-value">{{netCostPerUseText}}</text>
+      <text class="metric-label">净每次成本</text>
+    </view>
+  </view>
+
+  <view class="panel">
+    <view class="panel-row">
+      <text>累计综合回收</text>
+      <text>{{totalRecoveredText}}</text>
+    </view>
+    <view class="panel-row">
+      <text>未回本金额</text>
+      <text>{{remainingText}}</text>
+    </view>
+    <view class="panel-row">
+      <text>二手保值率</text>
+      <text>{{resaleRateText}}</text>
+    </view>
+    <view class="panel-row">
+      <text>周均使用</text>
+      <text>{{frequencyText}} 次/周</text>
+    </view>
+  </view>
+
+  <view class="panel">
+    <view class="panel-title panel-title-row">幸福加分</view>
+    <view class="panel-row">
+      <text>省时间</text>
+      <text>{{timeValueText}}</text>
+    </view>
+    <view class="panel-row">
+      <text>体验感</text>
+      <text>{{experienceValueText}}</text>
+    </view>
+    <view class="panel-row">
+      <text>陪伴/分享</text>
+      <text>{{socialValueText}}</text>
+    </view>
+    <view class="note" wx:if="{{item.note}}">{{item.note}}</view>
+  </view>
+
+  <view class="actions">
+    <button class="use-btn" bindtap="logUse">记录一次使用</button>
+    <button class="edit-btn" bindtap="edit">编辑</button>
+  </view>
+
+  <view class="logs panel">
+    <view class="panel-title">使用记录</view>
+    <view wx:if="{{logs.length === 0}}" class="log-empty">暂无记录</view>
+    <block wx:for="{{logs}}" wx:key="id">
+      <view class="log-row">
+        <text>{{item.date}}</text>
+        <text>{{item.note}}{{item.satisfaction ? ' · ' + item.satisfaction + '分' : ''}}</text>
+      </view>
+    </block>
+  </view>
+
+  <button class="delete-btn" bindtap="remove">删除物品</button>
+</view>

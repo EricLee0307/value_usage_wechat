@@ -1,0 +1,25 @@
+<view class="page editor-page {{themeClass}}">
+  <view class="stage">
+    <image class="preview" src="{{draftPath || srcPath}}" mode="aspectFit" style="transform: rotate({{rotateDeg}}deg);"></image>
+    <view class="mask-frame"></view>
+  </view>
+
+  <view class="hint-panel">
+    <view class="hint-title">先编辑，再确认</view>
+    <view class="hint-text">模拟微信头像上传流程：对原图裁剪、旋转或调整后，点“确认使用”才会写回物品图片。</view>
+    <view class="hint-text muted">“旋转参考”只调整预览方向；要保存旋转结果，请使用“原图编辑”。</view>
+    <view class="hint-text muted">{{abilityText}}</view>
+  </view>
+
+  <view class="tool-panel">
+    <button class="tool-primary" bindtap="editOriginal">原图编辑</button>
+    <button bindtap="cropSquare">头像式裁剪</button>
+    <button bindtap="rotatePreview">旋转参考</button>
+    <button bindtap="resetDraft">还原原图</button>
+  </view>
+
+  <view class="actions">
+    <button class="cancel" bindtap="cancel">取消</button>
+    <button class="confirm" bindtap="confirm">确认使用</button>
+  </view>
+</view>

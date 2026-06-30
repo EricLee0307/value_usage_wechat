@@ -1,0 +1,17 @@
+{
+  "pages": [
+    "pages/dashboard/dashboard",
+    "pages/item-form/item-form",
+    "pages/item-detail/item-detail",
+    "pages/image-editor/image-editor",
+    "pages/settings/settings"
+  ],
+  "window": {
+    "navigationBarTitleText": "物值账本",
+    "navigationBarBackgroundColor": "#0f172a",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f7f8fb"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}
