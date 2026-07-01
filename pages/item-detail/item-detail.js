@@ -27,6 +27,8 @@ Page({
     experienceValueText: "¥0",
     socialValueText: "¥0",
     totalRecoveredText: "¥0",
+    nextUseGainText: "¥0",
+    nextPaybackGainText: "+0%",
     valueScoreText: "0",
     satisfactionText: "未评分",
     marginalUtilityText: "0.0",
@@ -73,6 +75,8 @@ Page({
       experienceValueText: money(metrics.experienceValue),
       socialValueText: money(metrics.socialValue),
       totalRecoveredText: money(metrics.totalRecovered),
+      nextUseGainText: money(metrics.nextUseGain),
+      nextPaybackGainText: `+${fixed(metrics.nextPaybackGain, 1)}%`,
       valueScoreText: score(metrics.valueScore),
       satisfactionText: metrics.satisfactionAverage ? fixed(metrics.satisfactionAverage, 1) : "未评分",
       marginalUtilityText: `${metrics.marginalUtility >= 0 ? "+" : ""}${fixed(metrics.marginalUtility, 1)}`,
@@ -90,6 +94,7 @@ Page({
   },
 
   logUse() {
+    const beforeMetrics = buildMetrics(this.data.item);
     wx.showModal({
       title: "本次满意度",
       editable: true,
@@ -103,8 +108,29 @@ Page({
           wx.showToast({ title: "满意度请填 1-5", icon: "none" });
           return;
         }
-        addUseLog(this.data.id, "使用一次", satisfaction);
-        wx.showToast({ title: "已记录", icon: "success" });
+
+        const tempItem = {
+          ...this.data.item,
+          useCount: Number(this.data.item.useCount || 0) + 1,
+          currentSatisfaction: satisfaction || this.data.item.currentSatisfaction,
+          logs: [{
+            satisfaction: satisfaction || this.data.item.currentSatisfaction
+          }, ...(this.data.item.logs || [])]
+        };
+        const afterMetrics = buildMetrics(tempItem);
+        const recoveredGain = Math.max(0, afterMetrics.totalRecovered - beforeMetrics.totalRecovered);
+        const paybackGain = Math.max(0, afterMetrics.paybackRate - beforeMetrics.paybackRate);
+
+        addUseLog(this.data.id, {
+          note: "使用一次",
+          satisfaction,
+          recoveredGain,
+          paybackGain
+        });
+        wx.showToast({
+          title: `回收${money(recoveredGain)} ${paybackGain > 0 ? `+${fixed(paybackGain, 1)}%` : ""}`,
+          icon: "none"
+        });
         this.refresh();
       }
     });

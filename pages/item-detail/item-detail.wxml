@@ -54,6 +54,14 @@
     </view>
   </view>
 
+  <view class="next-gain">
+    <view>
+      <view class="next-title">再用一次预计回收</view>
+      <view class="next-sub">满意度越高，本次使用越值钱</view>
+    </view>
+    <view class="next-value">{{nextUseGainText}} · {{nextPaybackGainText}}</view>
+  </view>
+
   <view class="metric-grid">
     <view class="metric">
       <text class="metric-value">{{usageRateText}}</text>
@@ -120,7 +128,7 @@
     <block wx:for="{{logs}}" wx:key="id">
       <view class="log-row">
         <text>{{item.date}}</text>
-        <text>{{item.note}}{{item.satisfaction ? ' · ' + item.satisfaction + '分' : ''}}</text>
+        <text>{{item.note}}{{item.satisfaction ? ' · ' + item.satisfaction + '分' : ''}}{{item.recoveredGain ? ' · +' + item.recoveredGain + '元' : ''}}{{item.paybackGain ? ' · +' + item.paybackGain + '%' : ''}}</text>
       </view>
     </block>
   </view>

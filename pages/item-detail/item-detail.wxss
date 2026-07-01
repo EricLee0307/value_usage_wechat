@@ -239,6 +239,37 @@
   margin-top: 12rpx;
 }
 
+.next-gain {
+  align-items: center;
+  background: #fff7ed;
+  border: 1rpx solid #fed7aa;
+  border-radius: 8rpx;
+  display: flex;
+  gap: 16rpx;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+  padding: 20rpx 22rpx;
+}
+
+.next-title {
+  color: #9a3412;
+  font-size: 27rpx;
+  font-weight: 800;
+}
+
+.next-sub {
+  color: #c2410c;
+  font-size: 21rpx;
+  margin-top: 6rpx;
+}
+
+.next-value {
+  color: #9a3412;
+  flex: 0 0 auto;
+  font-size: 28rpx;
+  font-weight: 900;
+}
+
 .metric-grid {
   display: grid;
   gap: 14rpx;

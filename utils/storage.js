@@ -69,12 +69,13 @@ function normalizeSatisfaction(value, fallback) {
   return fallback || "";
 }
 
-function addUseLog(id, note, satisfaction) {
+function addUseLog(id, payload) {
   const now = new Date().toISOString();
+  const data = typeof payload === "object" && payload !== null ? payload : { note: payload };
   const items = safeGetStorage().map((item) => {
     if (item.id !== id) return item;
     const logs = item.logs || [];
-    const nextSatisfaction = normalizeSatisfaction(satisfaction, item.currentSatisfaction);
+    const nextSatisfaction = normalizeSatisfaction(data.satisfaction, item.currentSatisfaction);
     return {
       ...item,
       useCount: Number(item.useCount || 0) + 1,
@@ -82,8 +83,10 @@ function addUseLog(id, note, satisfaction) {
       logs: [{
         id: `log_${Date.now()}`,
         date: getToday(),
-        note: note || "使用一次",
+        note: data.note || "使用一次",
         satisfaction: nextSatisfaction,
+        recoveredGain: Number(data.recoveredGain || 0),
+        paybackGain: Number(data.paybackGain || 0),
         createdAt: now
       }, ...logs],
       updatedAt: now

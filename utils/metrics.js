@@ -59,6 +59,22 @@ function buildSatisfactionMetrics(item) {
   };
 }
 
+function useLogRecovered(item, valuePerUse) {
+  const logs = Array.isArray(item.logs) ? item.logs : [];
+  if (!logs.length) return Number(item.useCount || 0) * valuePerUse;
+  return logs.reduce((sum, log) => {
+    const satisfaction = Number(log.satisfaction || item.currentSatisfaction || 3);
+    const multiplier = clamp(0.7 + satisfaction * 0.12, 0.8, 1.3);
+    return sum + valuePerUse * multiplier;
+  }, 0);
+}
+
+function estimateNextUseGain(item, valuePerUse) {
+  const satisfaction = Number(item.currentSatisfaction || 3);
+  const multiplier = clamp(0.7 + satisfaction * 0.12, 0.8, 1.3);
+  return valuePerUse * multiplier;
+}
+
 function buildMetrics(item) {
   const now = new Date();
   const ownedDays = daysBetween(item.purchaseDate, now);
@@ -82,7 +98,9 @@ function buildMetrics(item) {
   const costPerUse = uses > 0 ? price / uses : price;
   const netCost = Math.max(0, price - resalePrice);
   const netCostPerUse = uses > 0 ? netCost / uses : netCost;
-  const recovered = uses * valuePerUse;
+  const recovered = useLogRecovered(item, valuePerUse);
+  const nextUseGain = estimateNextUseGain(item, valuePerUse);
+  const nextPaybackGain = price > 0 ? (nextUseGain / price) * 100 : 0;
   const timeValue = timeSavedHoursPerWeek * hourlyValue * weeksOwned;
   const experienceValue = experienceCount * (experienceScore / 5) * Math.max(valuePerUse, price * 0.02);
   const socialValue = sharedUseCount * (relationScore / 5) * Math.max(valuePerUse, price * 0.015);
@@ -125,6 +143,8 @@ function buildMetrics(item) {
     netCost,
     netCostPerUse,
     recovered,
+    nextUseGain,
+    nextPaybackGain,
     timeValue,
     experienceValue,
     socialValue,
